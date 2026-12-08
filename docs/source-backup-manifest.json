@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-08",
+  "scope": "LingServer development workspace source baseline, not deployed server image",
+  "algorithm": "SHA-256",
+  "files": [
+    {
+      "path": "lingserver-v2/README.md",
+      "bytes": 998,
+      "sha256": "0ce0a6e1356a2541ba656149177c4e23cca38680df3cdede3280b35320958f92"
+    },
+    {
+      "path": "lingserver-v2/ROLLBACK.md",
+      "bytes": 4751,
+      "sha256": "bf13b7b296008b4665502583d235b325f566953949b0ac93201fb8b3467c44a4"
+    },
+    {
+      "path": "lingserver-v2/oauth.py",
+      "bytes": 16062,
+      "sha256": "79d0b6d2711e96194252d57f5174348d4940a95141f89cd0a660875e06fee58b"
+    },
+    {
+      "path": "lingserver-v2/ops.py",
+      "bytes": 24439,
+      "sha256": "e5953ad07b32a323f8d14c32598698f34b5991a791d5c19f11a96b91f7761d4d"
+    },
+    {
+      "path": "lingserver-v2/requirements.txt",
+      "bytes": 12,
+      "sha256": "b1a0e8947a80d3222c56a9b748ee0e4f7f19ce3273c76db72da57b0ff7b105ca"
+    },
+    {
+      "path": "lingserver-v2/server.py",
+      "bytes": 6570,
+      "sha256": "39e57d302990443eb3595969a7647f23231c144b55ab4bb90e80be02fdb9a8fb"
+    },
+    {
+      "path": "lingserver-v2/smoke.py",
+      "bytes": 14874,
+      "sha256": "15502afe6851150917e5d7bacf55d46bbf47f6a9a76ce1e929c84fd825a8e539"
+    },
+    {
+      "path": "lingserver-v2/workspace.py",
+      "bytes": 7353,
+      "sha256": "eead22d9ac574f79774461e4fb54b5741211e482684d4369f0674bb107dcec2b"
+    },
+    {
+      "path": "ling_v2_ops/__init__.py",
+      "bytes": 475,
+      "sha256": "1558848b8e3f40b31e4e6ba4ec119387e302361f6cb9fd32c2f9ffedc0100edf"
+    },
+    {
+      "path": "ling_v2_ops/audit_store.py",
+      "bytes": 2684,
+      "sha256": "55a498b4074322c7b6b7fe4703b8f4f739de6ce1335c10803f2aaa2ade5652e2"
+    },
+    {
+      "path": "ling_v2_ops/l2_ops.py",
+      "bytes": 10067,
+      "sha256": "d936eb23c0fe222163cb9c11c00217510db415aadbc24cc85c166c62a9418a25"
+    },
+    {
+      "path": "ling_v2_ops/l3_admin.py",
+      "bytes": 6014,
+      "sha256": "5c01d60d352ee4e144b262114ef4db0ea206e17377aac421fe4cd14899c540da"
+    },
+    {
+      "path": "ling_v2_ops/mcp_adapter.py",
+      "bytes": 4562,
+      "sha256": "006861bd4845b473427980df752725b082a057965105e9fd64cbee21772ec609"
+    },
+    {
+      "path": "ling_v2_ops/models.py",
+      "bytes": 2088,
+      "sha256": "9f3c29c4c2d955285ab3ddac490dc67f3f8289fcca322ec1669fd63db52b8844"
+    },
+    {
+      "path": "docs/L2_L3_ROLLBACK_AND_DEPLOY.md",
+      "bytes": 4800,
+      "sha256": "e2e1f9f7ce954ebbcc34ff9ef6dfb27c8cfc997387faf86742c232d02aa5158d"
+    },
+    {
+      "path": "tests/test_l2_l3_ops.py",
+      "bytes": 7956,
+      "sha256": "e08df7d0d39a32415b641bf8085cf2fe10f807aff08380f0773aa8c9018f1935"
+    },
+    {
+      "path": "lingserver-examples/check.py",
+      "bytes": 296,
+      "sha256": "eaeca51e124b2adf47d638e61a205ba2c83d62e8948f562c593a7bcc3597f595"
+    }
+  ],
+  "excluded": [
+    "diagnostics",
+    "deployments",
+    "runtime configuration",
+    "credentials",
+    "SQLite database",
+    "LingYi production files"
+  ]
+}
