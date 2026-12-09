@@ -1,0 +1,41 @@
+name: Build v3 desktop foundation
+on:
+  push:
+    branches: [v3-docker-probe]
+    paths:
+      - docker-desktop/**
+      - .github/workflows/v3-desktop.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Ubuntu 26.04 desktop
+        run: docker build --platform linux/amd64 -t ghcr.io/yunwu66/lingserver:v3-desktop docker-desktop
+      - name: Test desktop and persistent storage
+        run: |
+          set -eu
+          trap 'docker logs desktop || true; docker rm -f desktop || true; docker volume rm ling-test || true' EXIT
+          docker volume create ling-test
+          docker run -d --name desktop -v ling-test:/data -p 127.0.0.1:8765:8765 ghcr.io/yunwu66/lingserver:v3-desktop
+          check() {
+            for i in $(seq 1 90); do
+              if curl --max-time 10 -fsS http://127.0.0.1:8765/health; then return 0; fi
+              sleep 2
+            done
+            return 1
+          }
+          check
+          docker exec desktop sh -c 'echo persisted > /data/.ci-test'
+          docker restart desktop
+          check
+          docker exec desktop sh -c 'test "$(cat /data/.ci-test)" = persisted'
+      - name: Publish tested image
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker push ghcr.io/yunwu66/lingserver:v3-desktop
