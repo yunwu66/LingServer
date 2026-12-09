@@ -1,0 +1,4 @@
+# LingServer v3 desktop foundation
+Ubuntu 26.04 LTS, linux/amd64, complete Xfce session with panel, file manager, terminal, editor and desktop plugins. Xfce is selected instead of default Ubuntu GNOME because GNOME on 26.04 is Wayland-only and the existing control stack is X11-based. The desktop is launched automatically in a private Xvfb display at 1280x720; no public VNC, SSH, remote shell or unauthenticated control endpoint is exposed. Only a health endpoint is available on TCP 8765.
+ 
+This is a foundation image, not a complete LingServer v3 deployment: MCP, OAuth, browser installation, translation and migration of production data are still separate work. /data must be writable by UID 10001; the image persists desktop configuration there. Keep the old server and required data until recovery is verified. Image tag: ghcr.io/yunwu66/lingserver:v3-desktop. Leave the platform start command at image default and disable auto-updates during testing.
