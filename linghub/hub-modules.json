@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "hub_name": "LingHub",
+  "default_mode": "full",
+  "session_idle_timeout_sec": 1800,
+  "catalog_ttl_sec": 300,
+  "delegation_ttl_sec": 45,
+  "rate_limit": {
+    "window_sec": 60,
+    "max_calls": 120
+  },
+  "modules": [
+    {
+      "id": "lingserver",
+      "name": "LingServer",
+      "aliases": ["server", "v2", "lingserver-v2"],
+      "description": "Server workspace, kernel-isolated shell execution, snapshots, backups, and managed service lifecycle (60 tools: v2_*, svc_*, shell_*, workspace_*).",
+      "upstream_url": "http://127.0.0.1:18770/v2/mcp",
+      "health_url": "http://127.0.0.1:18770/v2/healthz",
+      "resource": "https://t-eqf4pcxs.go.altare.global/v2/mcp",
+      "base_scopes": ["ling:observe"],
+      "scopes": ["ling:observe", "ling:dev", "ling:ops", "ling:control"],
+      "default_tool_scopes": {
+        "required": ["ling:observe", "ling:dev", "ling:ops", "ling:control"],
+        "optional": []
+      },
+      "tool_scope_map": {
+        "v2_health": {"required": ["ling:observe"]},
+        "workspace_list": {"required": ["ling:observe"]},
+        "workspace_read": {"required": ["ling:observe"]},
+        "workspace_versions": {"required": ["ling:observe"]},
+        "workspace_create": {"required": ["ling:observe", "ling:dev"]},
+        "workspace_write": {"required": ["ling:observe", "ling:dev"]},
+        "workspace_patch": {"required": ["ling:observe", "ling:dev"]},
+        "workspace_move": {"required": ["ling:observe", "ling:dev"]},
+        "workspace_rollback": {"required": ["ling:observe", "ling:dev"]},
+        "v2_audit": {"required": ["ling:observe", "ling:dev"]},
+        "v2_executor_status": {"required": ["ling:observe", "ling:dev", "ling:ops"]},
+        "v2_job_submit": {"required": ["ling:observe", "ling:dev", "ling:ops"]},
+        "v2_job_status": {"required": ["ling:observe", "ling:dev", "ling:ops"]},
+        "v2_job_cancel": {"required": ["ling:observe", "ling:dev", "ling:ops"]},
+        "v2_snapshot_list": {"required": ["ling:observe", "ling:dev", "ling:ops"]},
+        "v2_snapshot_preview": {"required": ["ling:observe", "ling:dev", "ling:ops"]},
+        "shell_exec": {"required": ["ling:observe", "ling:dev", "ling:ops"]},
+        "shell_submit": {"required": ["ling:observe", "ling:dev", "ling:ops"], "optional": ["ling:control"]},
+        "shell_status": {"required": ["ling:observe", "ling:dev", "ling:ops"]},
+        "shell_output": {"required": ["ling:observe", "ling:dev", "ling:ops"]},
+        "shell_cancel": {"required": ["ling:observe", "ling:dev", "ling:ops"]},
+        "v2_process_list": {"required": ["ling:observe", "ling:dev", "ling:ops"]},
+        "v2_service_status": {"required": ["ling:observe", "ling:dev", "ling:ops"]},
+        "v2_package_profiles": {"required": ["ling:observe", "ling:dev", "ling:ops"]},
+        "v2_package_install": {"required": ["ling:observe", "ling:dev", "ling:ops"]}
+      },
+      "timeout_sec": 60,
+      "max_concurrency": 4,
+      "circuit_breaker": {
+        "failure_threshold": 5,
+        "cooldown_sec": 15
+      },
+      "enabled": true
+    },
+    {
+      "id": "lingbili",
+      "name": "LingBili",
+      "aliases": ["bili", "bilibili"],
+      "description": "Bilibili browse, recommendations, search, video info, subtitles, comments, danmaku, frames, covers, watch state, and owner notifications (22 tools: bili_*).",
+      "upstream_url": "http://127.0.0.1:18776/bili/mcp",
+      "health_url": "http://127.0.0.1:18776/bili/healthz",
+      "resource": "https://t-eqf4pcxs.go.altare.global/bili/mcp",
+      "base_scopes": ["bili:browse"],
+      "scopes": ["bili:read", "bili:browse", "bili:watch", "bili:account", "bili:state", "bili:dm"],
+      "default_tool_scopes": {
+        "required": ["bili:browse"],
+        "optional": ["bili:read", "bili:watch", "bili:account", "bili:state", "bili:dm"]
+      },
+      "tool_scope_map": {
+        "bili_resolve_url": {"required": ["bili:browse"]},
+        "bili_recommend": {"required": ["bili:browse"]},
+        "bili_discover": {"required": ["bili:browse"]},
+        "bili_search": {"required": ["bili:browse"]},
+        "bili_user_videos": {"required": ["bili:browse"]},
+        "bili_video_info": {"required": ["bili:browse"]},
+        "bili_watch": {"required": ["bili:browse", "bili:watch"]},
+        "bili_batch": {"required": ["bili:browse", "bili:watch"]},
+        "bili_subtitle_full": {"required": ["bili:browse", "bili:watch"]},
+        "bili_subtitle": {"required": ["bili:browse", "bili:watch"]},
+        "bili_frames": {"required": ["bili:browse", "bili:watch"]},
+        "bili_cover": {"required": ["bili:browse", "bili:watch"]},
+        "bili_comments": {"required": ["bili:browse", "bili:watch"]},
+        "bili_replies": {"required": ["bili:browse", "bili:watch"]},
+        "bili_danmaku": {"required": ["bili:browse", "bili:watch"]},
+        "bili_followings": {"required": ["bili:browse", "bili:account"]},
+        "bili_favorites": {"required": ["bili:browse", "bili:account"]},
+        "bili_history": {"required": ["bili:browse", "bili:account"]},
+        "bili_status": {"required": ["bili:browse", "bili:account"]},
+        "bili_diagnostics": {"required": ["bili:browse", "bili:account"]},
+        "bili_watch_state": {"required": ["bili:browse", "bili:account"], "optional": ["bili:state"]},
+        "bili_notify_owner": {"required": ["bili:browse", "bili:dm"]}
+      },
+      "timeout_sec": 45,
+      "max_concurrency": 4,
+      "circuit_breaker": {
+        "failure_threshold": 5,
+        "cooldown_sec": 15
+      },
+      "enabled": true
+    },
+    {
+      "id": "lingdesktop",
+      "name": "LingDesktop",
+      "aliases": ["desktop", "vnc", "gui"],
+      "description": "Remote Linux desktop status, screenshots, accessibility tree inspection, GUI input, browser automation, and VNC control (24 tools: desktop_*).",
+      "upstream_url": "http://127.0.0.1:18777/desktop/mcp",
+      "health_url": "http://127.0.0.1:18777/desktop/healthz",
+      "resource": "https://t-eqf4pcxs.go.altare.global/desktop/mcp",
+      "base_scopes": ["desktop:status"],
+      "scopes": ["desktop:status", "desktop:observe", "desktop:operate", "desktop:manage"],
+      "default_tool_scopes": {
+        "required": ["desktop:status", "desktop:observe", "desktop:operate", "desktop:manage"],
+        "optional": []
+      },
+      "tool_scope_map": {
+        "desktop_status": {"required": ["desktop:status"]},
+        "desktop_diagnostics": {"required": ["desktop:status"]},
+        "desktop_resolution": {"required": ["desktop:status"], "optional": ["desktop:manage"]},
+        "desktop_screenshot": {"required": ["desktop:status", "desktop:observe"]},
+        "desktop_inspect": {"required": ["desktop:status", "desktop:observe"]},
+        "desktop_windows": {"required": ["desktop:status", "desktop:observe"]},
+        "desktop_find": {"required": ["desktop:status", "desktop:observe"]},
+        "desktop_apps": {"required": ["desktop:status", "desktop:observe"]},
+        "desktop_clipboard": {"required": ["desktop:status", "desktop:observe"], "optional": ["desktop:operate"]},
+        "desktop_browser": {"required": ["desktop:status", "desktop:observe"], "optional": ["desktop:operate"]},
+        "desktop_click": {"required": ["desktop:status", "desktop:observe", "desktop:operate"]},
+        "desktop_move": {"required": ["desktop:status", "desktop:observe", "desktop:operate"]},
+        "desktop_drag": {"required": ["desktop:status", "desktop:observe", "desktop:operate"]},
+        "desktop_scroll": {"required": ["desktop:status", "desktop:observe", "desktop:operate"]},
+        "desktop_type": {"required": ["desktop:status", "desktop:observe", "desktop:operate"]},
+        "desktop_key": {"required": ["desktop:status", "desktop:observe", "desktop:operate"]},
+        "desktop_window": {"required": ["desktop:status", "desktop:observe", "desktop:operate"]},
+        "desktop_batch": {"required": ["desktop:status", "desktop:observe", "desktop:operate"]},
+        "desktop_control": {"required": ["desktop:status", "desktop:observe", "desktop:operate"], "optional": ["desktop:manage"]},
+        "desktop_start": {"required": ["desktop:status", "desktop:observe", "desktop:operate", "desktop:manage"]},
+        "desktop_stop": {"required": ["desktop:status", "desktop:observe", "desktop:operate", "desktop:manage"]},
+        "desktop_restart": {"required": ["desktop:status", "desktop:observe", "desktop:operate", "desktop:manage"]},
+        "desktop_launch": {"required": ["desktop:status", "desktop:observe", "desktop:operate", "desktop:manage"]},
+        "desktop_close": {"required": ["desktop:status", "desktop:observe", "desktop:operate", "desktop:manage"]}
+      },
+      "timeout_sec": 60,
+      "max_concurrency": 4,
+      "circuit_breaker": {
+        "failure_threshold": 5,
+        "cooldown_sec": 15
+      },
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "legacy_issuer_enabled": true,
+  "issuers": [
+    {
+      "slug": "v2",
+      "label": "LingServer (/v2/mcp)",
+      "public_origin": "https://t-eqf4pcxs.go.altare.global",
+      "resource_path": "/v2/mcp",
+      "issuer_path": "/oauth/v2",
+      "base_scopes": ["ling:observe"],
+      "scopes": ["ling:observe", "ling:dev", "ling:ops", "ling:control"],
+      "roles": {
+        "L0": ["ling:observe"],
+        "L1": ["ling:observe", "ling:dev"],
+        "L2": ["ling:observe", "ling:dev", "ling:ops"],
+        "L3": ["ling:observe", "ling:dev", "ling:ops", "ling:control"]
+      },
+      "default_approve_role": "L3",
+      "scope_resolution": "ling"
+    },
+    {
+      "slug": "bili",
+      "label": "LingBili (/bili/mcp)",
+      "public_origin": "https://t-eqf4pcxs.go.altare.global",
+      "resource_path": "/bili/mcp",
+      "issuer_path": "/oauth/bili",
+      "base_scopes": ["bili:read", "bili:browse"],
+      "scopes": ["bili:read", "bili:browse", "bili:watch", "bili:account", "bili:state", "bili:dm"],
+      "roles": {
+        "BL1": ["bili:browse"],
+        "BL2": ["bili:browse", "bili:watch"],
+        "BL3-ro": ["bili:read", "bili:browse", "bili:watch", "bili:account"],
+        "BL3-state": ["bili:read", "bili:browse", "bili:watch", "bili:account", "bili:state"],
+        "BL3": ["bili:read", "bili:browse", "bili:watch", "bili:account", "bili:state", "bili:dm"],
+        "B0": ["bili:read", "bili:browse", "bili:watch", "bili:account"],
+        "B1": ["bili:read", "bili:browse", "bili:watch", "bili:account", "bili:state", "bili:dm"]
+      },
+      "default_approve_role": "BL3-ro",
+      "scope_resolution": "bili"
+    },
+    {
+      "slug": "desktop",
+      "label": "LingDesktop (/desktop/mcp)",
+      "public_origin": "https://t-eqf4pcxs.go.altare.global",
+      "resource_path": "/desktop/mcp",
+      "issuer_path": "/oauth/desktop",
+      "base_scopes": ["desktop:status"],
+      "scopes": ["desktop:status", "desktop:observe", "desktop:operate", "desktop:manage"],
+      "roles": {
+        "DL0": ["desktop:status"],
+        "DL1": ["desktop:status", "desktop:observe"],
+        "DL2": ["desktop:status", "desktop:observe", "desktop:operate"],
+        "DL3": ["desktop:status", "desktop:observe", "desktop:operate", "desktop:manage"]
+      },
+      "default_approve_role": "DL1",
+      "trusted_callback_default_role": "DL3",
+      "scope_resolution": "desktop"
+    },
+    {
+      "slug": "hub",
+      "label": "LingHub (/hub/mcp)",
+      "aggregator": true,
+      "public_origin": "https://t-eqf4pcxs.go.altare.global",
+      "resource_path": "/hub/mcp",
+      "issuer_path": "/oauth/hub",
+      "base_scopes": ["hub:use"],
+      "scopes": [
+        "hub:use",
+        "ling:observe",
+        "ling:dev",
+        "ling:ops",
+        "ling:control",
+        "bili:read",
+        "bili:browse",
+        "bili:watch",
+        "bili:account",
+        "bili:state",
+        "bili:dm",
+        "desktop:status",
+        "desktop:observe",
+        "desktop:operate",
+        "desktop:manage"
+      ],
+      "roles": {
+        "HUB0": ["hub:use"],
+        "HUB-RO": [
+          "hub:use",
+          "ling:observe",
+          "bili:read",
+          "bili:browse",
+          "bili:watch",
+          "bili:account",
+          "desktop:status",
+          "desktop:observe"
+        ],
+        "HUB-L3": [
+          "hub:use",
+          "ling:observe",
+          "ling:dev",
+          "ling:ops",
+          "ling:control"
+        ],
+        "HUB-BL3": [
+          "hub:use",
+          "bili:read",
+          "bili:browse",
+          "bili:watch",
+          "bili:account",
+          "bili:state",
+          "bili:dm"
+        ],
+        "HUB-DL3": [
+          "hub:use",
+          "desktop:status",
+          "desktop:observe",
+          "desktop:operate",
+          "desktop:manage"
+        ],
+        "HUB-ALL": [
+          "hub:use",
+          "ling:observe",
+          "ling:dev",
+          "ling:ops",
+          "ling:control",
+          "bili:read",
+          "bili:browse",
+          "bili:watch",
+          "bili:account",
+          "bili:state",
+          "bili:dm",
+          "desktop:status",
+          "desktop:observe",
+          "desktop:operate",
+          "desktop:manage"
+        ]
+      },
+      "default_approve_role": "HUB-RO",
+      "trusted_callback_default_role": "HUB-ALL",
+      "scope_resolution": "hub"
+    }
+  ]
+}
