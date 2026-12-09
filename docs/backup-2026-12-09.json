@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-09",
+  "scope": "Development workspace source only; not production deployment",
+  "local_backup": {
+    "id": "workspace-309ff9d141e1535dcafb0409f047f052e118a57de42a7d864e5dd9316d51768a.sqlite3",
+    "files": 23,
+    "integrity_verified": true,
+    "uploaded": false
+  },
+  "files": [
+    {
+      "path": "lingserver-v2/README.md",
+      "sha256": "0ce0a6e1356a2541ba656149177c4e23cca38680df3cdede3280b35320958f92",
+      "bytes": 998,
+      "status": "unchanged"
+    },
+    {
+      "path": "lingserver-v2/ROLLBACK.md",
+      "sha256": "bf13b7b296008b4665502583d235b325f566953949b0ac93201fb8b3467c44a4",
+      "bytes": 4751,
+      "status": "unchanged"
+    },
+    {
+      "path": "lingserver-v2/oauth.py",
+      "sha256": "79d0b6d2711e96194252d57f5174348d4940a95141f89cd0a660875e06fee58b",
+      "bytes": 16062,
+      "status": "unchanged"
+    },
+    {
+      "path": "lingserver-v2/ops.py",
+      "sha256": "e5953ad07b32a323f8d14c32598698f34b5991a791d5c19f11a96b91f7761d4d",
+      "bytes": 24439,
+      "status": "unchanged"
+    },
+    {
+      "path": "lingserver-v2/requirements.txt",
+      "sha256": "b1a0e8947a80d3222c56a9b748ee0e4f7f19ce3273c76db72da57b0ff7b105ca",
+      "bytes": 12,
+      "status": "unchanged"
+    },
+    {
+      "path": "lingserver-v2/server.py",
+      "sha256": "7e19bb5224969bfb47972be739171c06333af90bff41ba2c0a3cb306bf48e50e",
+      "bytes": 6873,
+      "status": "changed"
+    },
+    {
+      "path": "lingserver-v2/smoke.py",
+      "sha256": "15502afe6851150917e5d7bacf55d46bbf47f6a9a76ce1e929c84fd825a8e539",
+      "bytes": 14874,
+      "status": "unchanged"
+    },
+    {
+      "path": "lingserver-v2/workspace.py",
+      "sha256": "eead22d9ac574f79774461e4fb54b5741211e482684d4369f0674bb107dcec2b",
+      "bytes": 7353,
+      "status": "unchanged"
+    },
+    {
+      "path": "ling_v2_ops/__init__.py",
+      "sha256": "1558848b8e3f40b31e4e6ba4ec119387e302361f6cb9fd32c2f9ffedc0100edf",
+      "bytes": 475,
+      "status": "unchanged"
+    },
+    {
+      "path": "ling_v2_ops/audit_store.py",
+      "sha256": "55a498b4074322c7b6b7fe4703b8f4f739de6ce1335c10803f2aaa2ade5652e2",
+      "bytes": 2684,
+      "status": "unchanged"
+    },
+    {
+      "path": "ling_v2_ops/l2_ops.py",
+      "sha256": "d936eb23c0fe222163cb9c11c00217510db415aadbc24cc85c166c62a9418a25",
+      "bytes": 10067,
+      "status": "unchanged"
+    },
+    {
+      "path": "ling_v2_ops/l3_admin.py",
+      "sha256": "5c01d60d352ee4e144b262114ef4db0ea206e17377aac421fe4cd14899c540da",
+      "bytes": 6014,
+      "status": "unchanged"
+    },
+    {
+      "path": "ling_v2_ops/mcp_adapter.py",
+      "sha256": "006861bd4845b473427980df752725b082a057965105e9fd64cbee21772ec609",
+      "bytes": 4562,
+      "status": "unchanged"
+    },
+    {
+      "path": "ling_v2_ops/models.py",
+      "sha256": "9f3c29c4c2d955285ab3ddac490dc67f3f8289fcca322ec1669fd63db52b8844",
+      "bytes": 2088,
+      "status": "unchanged"
+    },
+    {
+      "path": "docs/L2_L3_ROLLBACK_AND_DEPLOY.md",
+      "sha256": "e2e1f9f7ce954ebbcc34ff9ef6dfb27c8cfc997387faf86742c232d02aa5158d",
+      "bytes": 4800,
+      "status": "unchanged"
+    },
+    {
+      "path": "tests/test_l2_l3_ops.py",
+      "sha256": "e08df7d0d39a32415b641bf8085cf2fe10f807aff08380f0773aa8c9018f1935",
+      "bytes": 7956,
+      "status": "unchanged"
+    },
+    {
+      "path": "lingserver-examples/check.py",
+      "sha256": "eaeca51e124b2adf47d638e61a205ba2c83d62e8948f562c593a7bcc3597f595",
+      "bytes": 296,
+      "status": "unchanged"
+    },
+    {
+      "path": "lingbili-extension/resolve_url.py",
+      "sha256": "73b9e4d93afe37492d7bb5bc14121ab78c20844440ed8212a6abb8100ea7bd0d",
+      "bytes": 2336,
+      "status": "changed"
+    },
+    {
+      "path": "linghub-poc/test_hub.py",
+      "sha256": "5fc2dfcbb37fa2586bcef9b8a60b72571ce44f1f6932c554c57d710f27acbba9",
+      "bytes": 2607,
+      "status": "changed"
+    },
+    {
+      "path": "test_read_interface_20261208.py",
+      "sha256": "9331c18cf8a7dccee609d52b66be0d014483129d00c8d369688d3aa723833df2",
+      "bytes": 2039,
+      "status": "changed"
+    }
+  ],
+  "excluded": [
+    "live production source and configurations",
+    "OAuth database and credentials",
+    "browser profiles",
+    "deployment archives",
+    "diagnostics",
+    "backup export helper"
+  ],
+  "notes": "Existing unchanged sources retained from verified previous baseline. Changed source screened for common credential patterns; not a comprehensive audit. LingHub POC uses mocked adapters and passed 4 unit tests. No production changes."
+}

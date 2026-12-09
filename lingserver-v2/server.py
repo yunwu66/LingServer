@@ -1,3 +1,4 @@
+import json
 import os
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -70,6 +71,12 @@ def build_app(ops_manager: OpsManager | None = None):
         """Read a UTF-8 text file and its current revision."""
         require(OBSERVE)
         return workspace.read(path)
+
+    @mcp.tool(annotations=read_only)
+    def workspace_read_text(path: str) -> dict:
+        """Read the same versioned UTF-8 file as JSON in a text field for connector compatibility."""
+        require(OBSERVE)
+        return {"text": json.dumps(workspace.read(path), ensure_ascii=False)}
 
     @mcp.tool(annotations=create_only)
     def workspace_create(path: str, content: str) -> dict:
