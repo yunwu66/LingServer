@@ -1,0 +1,31 @@
+name: Build v3 platform probe
+on:
+  push:
+    branches: [v3-docker-probe]
+    paths:
+      - docker-probe/**
+      - .github/workflows/v3-docker-probe.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: docker build --platform linux/amd64 -t ghcr.io/yunwu66/lingserver:v3-probe docker-probe
+      - name: Smoke test
+        run: |
+          docker run -d --name probe -p 127.0.0.1:8765:8765 ghcr.io/yunwu66/lingserver:v3-probe
+          trap 'docker logs probe; docker rm -f probe' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8765/health; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - name: Publish
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker push ghcr.io/yunwu66/lingserver:v3-probe
