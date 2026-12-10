@@ -413,6 +413,8 @@ def lookup_auto_approve_role(
 PAIR_WINDOW = 600
 ACCESS_WINDOW = 900
 REFRESH_WINDOW = 7 * 86400
+HUB_ACCESS_WINDOW = 86400
+HUB_REFRESH_WINDOW = 30 * 86400
 HEADERS = {
     "Cache-Control": "no-store",
     "Referrer-Policy": "same-origin",
@@ -585,7 +587,8 @@ def mint(
 ):
     now = int(time.time())
     access, refresh = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
-    access_expires = min(now + ACCESS_WINDOW, family_expires)
+    access_window = HUB_ACCESS_WINDOW if issuer_db == ISSUER_BY_SLUG["hub"].issuer else ACCESS_WINDOW
+    access_expires = min(now + access_window, family_expires)
     # Keep credentials.data strictly {"scopes": ..., "resource": ...} for 100% compatibility
     # with already-running MCP server processes (no LingDesktop/Firefox restart required).
     data = {"scopes": scopes, "resource": resource}
@@ -719,7 +722,7 @@ class Provider:
                 client.client_id,
                 code.scopes,
                 secrets.token_hex(16),
-                int(time.time()) + REFRESH_WINDOW,
+                int(time.time()) + (HUB_REFRESH_WINDOW if self.issuer_db == ISSUER_BY_SLUG["hub"].issuer else REFRESH_WINDOW),
                 resource=canonical,
                 issuer_db=self.issuer_db,
             )
