@@ -1,0 +1,42 @@
+{
+  "linghub": {
+    "sha": "0fdc77708fd4a0ff9861027f504ea69b9a11f222815de8101346859eaba191c3",
+    "base": "58252b112593a1b0a4345d2d3ab268d3cebab5104cc0e903569bc71ab94e99d0",
+    "changes": {
+      "test_linghub.py": 1,
+      "linghub_server.py": 1,
+      "collaboration.py": -1,
+      "sessions.py": 0,
+      "contract_audit.py": 0,
+      "config.py": 0,
+      "audit.py": 0,
+      "delegation.py": 0,
+      "upstream.py": 2
+    }
+  },
+  "lingdesktop": {
+    "sha": "8aca7ccb3bd6425a17bae5821915d8331d2f7c683750dec94341a4a2f081f41b",
+    "base": "a117530cb744debf30b49b1f9091a9747816586b4a336ace86c9d11801ae0b66",
+    "changes": {
+      "browser_manager.py": 0,
+      "desktop_manager.py": 0,
+      "lingdesktop_server.py": 1
+    }
+  },
+  "lingbili": {
+    "sha": "4c927854f2727941be07e8d7f02163e85042cc71a05dced0e3f694543fa111db",
+    "base": "de2eb0feeb98b4677976aa61722cbb143fe14a0cbd61cd6da7ba9027a9369aa1",
+    "changes": {
+      "bili_store.py": 0,
+      "bili_media.py": 0,
+      "bili_client.py": 1
+    }
+  },
+  "lingtranslate": {
+    "sha": "4f65e2498b3582047aee48bf128442f34690d3a39b767ddd9288e8cfe849f65a",
+    "base": "61903623e9f5c68ad4f596e91db149f7a37dc5ac34c95193a13cedf3fab81171",
+    "changes": {
+      "translate.py": 0
+    }
+  }
+}

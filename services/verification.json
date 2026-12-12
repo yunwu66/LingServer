@@ -1,0 +1,61 @@
+{
+  "linghub": {
+    "sha256": "58252b112593a1b0a4345d2d3ab268d3cebab5104cc0e903569bc71ab94e99d0",
+    "files_checked": 9,
+    "status": "verified",
+    "kernel_isolated": true,
+    "smoke_marker": null,
+    "files": {
+      "linghub_server.py": {
+        "version": 1,
+        "sha256": "537d5b87a4724cf179ebeed73005f3894a877d11830625b956f502859496303f"
+      },
+      "test_linghub.py": {
+        "version": 1,
+        "sha256": "75d9b369563a0133935a1badf0cc2d6c5cea697bd83c1c6b86e2c50b550cbd04"
+      },
+      "upstream.py": {
+        "version": 2,
+        "sha256": "4abf718649fde192635164f6cbb0b312828bc8a40806cbbc39ee7b00693717c4"
+      }
+    }
+  },
+  "lingdesktop": {
+    "sha256": "a117530cb744debf30b49b1f9091a9747816586b4a336ace86c9d11801ae0b66",
+    "files_checked": 16,
+    "status": "verified",
+    "kernel_isolated": true,
+    "smoke_marker": null,
+    "files": {
+      "lingdesktop_server.py": {
+        "version": 1,
+        "sha256": "9e9f7be108a804e4c878d1abe714deae1ad73c78a8e4ad4b5b1a25add88d27c0"
+      },
+      "smoke_desktop.py": {
+        "version": 1,
+        "sha256": "2d9fd470855fa6f27fe85141174748cf042d516febf7d345882752c0ff695d6d"
+      }
+    }
+  },
+  "lingbili": {
+    "sha256": "de2eb0feeb98b4677976aa61722cbb143fe14a0cbd61cd6da7ba9027a9369aa1",
+    "files_checked": 8,
+    "status": "verified",
+    "kernel_isolated": true,
+    "smoke_marker": "LINGBILI_SMOKE_PASSED",
+    "files": {
+      "bili_client.py": {
+        "version": 1,
+        "sha256": "a7df5aa49923393beb935935872a059f23949b2384aed7c346faa285e46918fb"
+      },
+      "lingbili_server.py": {
+        "version": 1,
+        "sha256": "336098a2b8465e0f9242fc4dc572bb47cdb7b24d4d9adc82b4eecc56ba1c8ac0"
+      },
+      "smoke_bili.py": {
+        "version": 1,
+        "sha256": "1fac0a4a0a19cbbf8532b2b21586e7db449428698e56614a87f56a389f6afdfe"
+      }
+    }
+  }
+}

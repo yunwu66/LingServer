@@ -1,0 +1,60 @@
+{
+	admin off
+	auto_https off
+}
+
+http://127.0.0.1:8765, http://t-eqf4pcxs.go.altare.global:8765 {
+	bind 127.0.0.1
+
+	request_body {
+		max_size 512KB
+	}
+
+	@oauth_well_known path /.well-known/oauth-protected-resource/* /.well-known/oauth-authorization-server /.well-known/oauth-authorization-server/* /.well-known/openid-configuration /.well-known/openid-configuration/*
+	handle @oauth_well_known {
+		reverse_proxy 127.0.0.1:18773
+	}
+
+	@oauth path /oauth/* /register /authorize /token /revoke /pair/*
+	handle @oauth {
+		reverse_proxy 127.0.0.1:18773
+	}
+
+	@hub path /hub/mcp /hub/healthz
+	handle @hub {
+		reverse_proxy 127.0.0.1:18778 {
+			header_up Host t-eqf4pcxs.go.altare.global
+			flush_interval -1
+		}
+	}
+
+	@mcp path /v2/mcp /v2/healthz
+	handle @mcp {
+		reverse_proxy 127.0.0.1:18770 {
+			header_up Host t-eqf4pcxs.go.altare.global
+		}
+	}
+
+	@bili path /bili/mcp /bili/healthz
+	handle @bili {
+		reverse_proxy 127.0.0.1:18776 {
+			header_up Host t-eqf4pcxs.go.altare.global
+		}
+	}
+
+	@desktop path /desktop/mcp /desktop/healthz /desktop/vnc /desktop/vnc/*
+	handle @desktop {
+		reverse_proxy 127.0.0.1:18777 {
+			header_up Host t-eqf4pcxs.go.altare.global
+		}
+	}
+
+	@translation path /v1/translate /healthz
+	handle @translation {
+		reverse_proxy 127.0.0.1:18775
+	}
+
+	handle {
+		respond 404
+	}
+}

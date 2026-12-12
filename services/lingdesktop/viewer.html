@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#15151e">
+<title>LingDesktop 共享桌面</title>
+<style>
+:root { color-scheme: dark; font: 14px system-ui, sans-serif; background: #0c0c13; color: #f3f1ff; }
+* { box-sizing: border-box; }
+body { margin: 0; overflow: hidden; }
+[hidden] { display: none !important; }
+#workspace { position: fixed; inset: 0; height: 100dvh; overflow: hidden; background: #0c0c13; }
+#screen { position: absolute; inset: 0; overflow: hidden; touch-action: none; }
+.controls { position: absolute; z-index: 2; inset: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) auto auto;
+  max-width: calc(100% - 20px - env(safe-area-inset-left) - env(safe-area-inset-right)); }
+#toolbar { display: grid; gap: 7px; padding: 8px; border: 1px solid #434059; border-radius: 13px;
+  background: #191925f2; box-shadow: 0 5px 20px #0008; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.status { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 12px; padding: 3px 4px; }
+#modeBadge { color: #ded2ff; font-weight: 650; }
+#connInfo { color: #d1cedc; }
+#controlMessage { color: #ffda9e; max-width: 26rem; padding: 0 4px; }
+button { border: 1px solid #4d4966; border-radius: 8px; min-height: 42px; padding: 6px 10px; cursor: pointer;
+  background: #27263b; color: inherit; font: inherit; touch-action: manipulation; }
+button:enabled:active { background: #454064; }
+button:disabled { opacity: .48; cursor: default; }
+button.accent { background: #ddcdff; border-color: #ddcdff; color: #241940; font-weight: 650; }
+button:focus-visible, input:focus-visible { outline: 2px solid #cbb3ff; outline-offset: 2px; }
+#reveal { background: #252137d9; }
+#logout { margin: 0; }
+#keyboardInput { position: absolute; width: 2px; height: 2px; opacity: .01; bottom: 0; left: 0; overflow: hidden;
+  pointer-events: none; font-size: 16px; padding: 0; border: 0; }
+dialog { width: min(420px, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow: auto;
+  border: 1px solid #514969; border-radius: 13px; padding: 16px; background: #1b1927; color: inherit; }
+dialog::backdrop { background: #0009; }
+dialog h2 { margin: 0 0 8px; font-size: 16px; }
+dialog p { margin: 0 0 12px; color: #d1cedc; }
+dialog input[type="password"], dialog input[type="text"] { flex: 1; min-width: 0; border: 1px solid #514969;
+  border-radius: 8px; padding: 8px; background: #101018; color: inherit; font-size: 16px; }
+dialog label { display: block; margin: 12px 0; }
+#screen { bottom: calc(54px + env(safe-area-inset-bottom)); }
+#screen canvas { flex-shrink:0; }
+#screen, #screen canvas { overscroll-behavior:none; touch-action:none; }
+#appToggle { min-width:84px; min-height:44px; font-weight:650; background:#403654; border-color:#8b79b4; }
+@media (pointer:coarse) { #taskbar #appToggle { min-width:100px; min-height:46px; } #appEntries button { min-height:48px; } #clock { display:none; } }
+#taskbar { position:absolute; bottom:0; left:0; right:0; z-index:3; height:calc(54px + env(safe-area-inset-bottom)); display:flex; align-items:center; gap:6px;
+  padding:4px 8px calc(4px + env(safe-area-inset-bottom)); background:#1a1926; border-top:1px solid #49445f; }
+#taskbar button { min-height:36px; padding:4px 10px; white-space:nowrap; }
+#taskWindows { display:flex; align-items:center; gap:5px; flex:1; min-width:0; overflow-x:auto; scrollbar-width:thin; }
+#taskWindows button { max-width:200px; overflow:hidden; text-overflow:ellipsis; }
+#taskWindows button.active { border-color:#d4c2ff; background:#423653; }
+#appMenu { position:absolute; left:8px; bottom:calc(60px + env(safe-area-inset-bottom)); z-index:4; width:min(340px, calc(100% - 16px)); max-height:65dvh; overflow:auto;
+  background:#201e30; border:1px solid #534a6c; border-radius:12px; padding:10px; box-shadow:0 8px 24px #0008; }
+#appMenu h2 { margin:0 0 8px; font-size:14px; }
+#appEntries { display:grid; gap:5px; }
+#appEntries button { text-align:left; }
+#clock { color:#d6cbe8; font-variant-numeric:tabular-nums; font-size:12px; white-space:nowrap; }
+#taskbarMessage { position:absolute; bottom:54px; right:8px; z-index:4; background:#28243a; border:1px solid #655478; border-radius:8px; padding:8px 12px; max-width:calc(100% - 16px); }
+</style>
+</head>
+<body>
+<main id="workspace">
+  <div id="screen" aria-label="远程桌面画面"></div>
+  <textarea id="keyboardInput" tabindex="-1" aria-label="远程桌面键盘输入" enterkeyhint="enter" rows="1"
+    autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+  <div class="controls">
+    <button id="reveal" type="button" aria-controls="toolbar" hidden>控制</button>
+    <section id="toolbar" aria-label="桌面控制">
+      <div class="status" aria-live="polite">
+        <span id="modeBadge">正在同步控制权</span>
+        <span id="connInfo">正在加载画面</span>
+      </div>
+      <div class="row">
+        <button id="takeover" class="accent" type="button" disabled>接管</button>
+        <button id="keyboard" type="button" disabled>键盘</button>
+        <button id="fullscreen" type="button">全屏</button>
+        <button id="reconnect" type="button">重连</button>
+        <button id="hide" type="button">隐藏</button>
+        <form id="logout" method="post" action="/desktop/vnc/logout"><button type="submit">退出</button></form>
+      </div>
+      <div class="row" id="extraControls" hidden>
+        <button id="escape" type="button">Esc</button>
+        <button id="secure" type="button">凭据输入</button>
+      </div>
+      <div id="controlMessage" role="status" hidden></div>
+    </section>
+  </div>
+  <section id="appMenu" aria-label="应用启动器" hidden>
+    <h2>LingDesktop 应用</h2><div id="appEntries"></div>
+  </section>
+  <div id="taskbarMessage" role="status" hidden></div>
+  <nav id="taskbar" aria-label="桌面任务栏">
+    <button id="appToggle" type="button" aria-expanded="false">☾ 应用</button>
+    <button id="showDesktop" type="button" disabled>桌面</button>
+    <button id="wallpaperPick" type="button" disabled>壁纸</button>
+    <input id="wallpaperFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+    <div id="taskWindows" aria-label="打开的窗口"></div>
+    <span id="clock"></span>
+  </nav>
+  <dialog id="secureDialog" aria-labelledby="secureTitle">
+    <form id="secureForm">
+      <h2 id="secureTitle">安全凭据输入</h2>
+      <p>先在远程桌面点选目标输入框。内容会直接发给该输入框。</p>
+      <div class="row">
+        <input id="secureText" type="password" aria-label="凭据" maxlength="4096"
+          autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required>
+        <button id="secureVisibility" type="button">显示</button>
+      </div>
+      <label><input id="secureEnter" type="checkbox"> 输入后按 Enter</label>
+      <p id="secureMessage" role="status"></p>
+      <div class="row">
+        <button id="secureCancel" type="button">取消</button>
+        <button id="secureSubmit" class="accent" type="submit">发送</button>
+      </div>
+    </form>
+  </dialog>
+</main>
+<script type="module" data-ticket="{{INITIAL_TICKET}}">
+<!-- VIEWER_SCRIPT -->
+</script>
+</body>
+</html>
