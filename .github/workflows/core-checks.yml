@@ -1,0 +1,27 @@
+name: Core checks
+
+on:
+  push:
+    branches: [opensource-prep]
+  pull_request:
+    branches: [opensource-prep]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  core-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile Python sources
+        run: python -m compileall -q ling_v2_ops services tests
+      - name: Run standard-library regression tests
+        run: python -m unittest discover -s tests -v

@@ -127,6 +127,33 @@ class TestL2L3Ops(unittest.TestCase):
         self.assertIn("Bearer [REDACTED]", log_res["content"])
         self.assertIn("client_secret=[REDACTED]", log_res["content"])
 
+    def test_redacts_quoted_fields_and_cookie_headers(self) -> None:
+        from ling_v2_ops.l2_ops import redact_sensitive_text
+
+        samples = (
+            ('{"access_token": "example value with spaces"}', "example value with spaces"),
+            ('client_secret="example escaped \\"quote\\" value"', 'example escaped'),
+            ("password='example pass phrase'", "example pass phrase"),
+            ("Cookie: SESSDATA=example-session; other=example-cookie", "example-cookie"),
+            ("Set-Cookie: session=example-session; HttpOnly", "example-session"),
+            ("Authorization: Basic ZXhhbXBsZTpwYXNz", "ZXhhbXBsZTpwYXNz"),
+            ("SESSDATA=example-session; ready", "example-session"),
+        )
+        for sample, secret in samples:
+            with self.subTest(sample=sample):
+                result = redact_sensitive_text(sample)
+                self.assertNotIn(secret, result)
+                self.assertIn("[REDACTED]", result)
+        self.assertEqual(redact_sensitive_text("INFO startup ok"), "INFO startup ok")
+
+    def test_tail_discards_partial_line(self) -> None:
+        payload = b"token=" + b"x" * 200 + b"\nINFO ready\n"
+        self.gw_log.write_bytes(payload)
+        self.assertEqual(self.l2._read_tail_bytes(self.gw_log, 40), "INFO ready\n")
+        self.assertEqual(self.l2._read_tail_bytes(self.gw_log, len(b"INFO ready\n")), "INFO ready\n")
+        self.gw_log.write_bytes(b"token=" + b"x" * 200)
+        self.assertEqual(self.l2._read_tail_bytes(self.gw_log, 40), "")
+
     def test_l2_blocks_symlink_escape_and_path_traversal(self) -> None:
         with self.assertRaises(OpsError) as ctx1:
             self.router.dispatch(self.l2_user, "v2_ops_read_log", {"source": "escape"})

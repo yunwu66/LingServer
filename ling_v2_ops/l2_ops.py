@@ -31,14 +31,29 @@ DEFAULT_HEALTH_ENDPOINTS: dict[str, HealthTarget] = {
     "ling-exec": ("127.0.0.1", 18772, "/healthz"),
 }
 
+# Redact quoted fields before generic bearer and unquoted assignments so
+# JSON values containing spaces or escaped quotes are not partly exposed.
+_SENSITIVE_FIELD = (
+    r"\b(?:[\w-]*(?:token|secret|password|passwd|api[_-]?key)"
+    r"|sessdata|bili_jct|buvid3|dedeuserid|ac_time_value|cookie|set-cookie)\b"
+)
 _REDACTION_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
-    (re.compile(r"(?i)(Bearer\s+)[A-Za-z0-9._\-~+/]+=*"), r"\1[REDACTED]"),
     (
-        re.compile(r"(?i)((?:token|secret|password|api[_-]?key)\s*[=:]\s*)([^\s,;\"']+)"),
+        re.compile(
+            rf'''(?i)({_SENSITIVE_FIELD}["']?\s*[=:]\s*)(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')'''
+        ),
+        r"\1[REDACTED]",
+    ),
+    (
+        re.compile(r'''(?im)(\b(?:set-cookie|cookie)\s*:\s*)[^\r\n]+'''),
+        r"\1[REDACTED]",
+    ),
+    (re.compile(r"(?i)((?:Bearer|Basic)\s+)[A-Za-z0-9._\-~+/]+=*"), r"\1[REDACTED]"),
+    (
+        re.compile(rf'''(?i)({_SENSITIVE_FIELD}["']?\s*[=:]\s*)([^\s,;"']+)'''),
         r"\1[REDACTED]",
     ),
 )
-
 
 @dataclass(frozen=True)
 class LogSource:
@@ -285,7 +300,15 @@ class L2OpsService:
     def _read_tail_bytes(path: Path, max_bytes: int) -> str:
         size = path.stat().st_size
         with path.open("rb") as fh:
+            partial_line = False
             if size > max_bytes:
-                fh.seek(size - max_bytes)
+                # A suffix of a credential may have no identifying field name.
+                # Drop a line cut by the byte limit instead of returning it.
+                fh.seek(size - max_bytes - 1)
+                partial_line = fh.read(1) != b"\n"
             data = fh.read(max_bytes)
+        if partial_line:
+            _, separator, data = data.partition(b"\n")
+            if not separator:
+                return ""
         return data.decode("utf-8", errors="replace")

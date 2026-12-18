@@ -35,6 +35,16 @@ These are the source tree's intended development commands, not a claim that the 
 
 The prebuilt noVNC bundle is intentionally not distributed because its precise upstream version, build inputs and redistribution notices have not been verified. The desktop viewer requires a separately obtained, properly licensed compatible bundle at `services/lingdesktop/novnc_rfb.bundle.mjs`. Desktop viewer functionality is incomplete without it.
 
+## Lightweight regression checks / 基础回归
+
+The L2/L3 authorization, audit and log-redaction tests use only Python's standard library. Run from the repository root:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The same suite runs in GitHub Actions. See [CHANGELOG.md](CHANGELOG.md) for maintenance history and [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines. This lightweight suite does not replace full service integration tests.
+
 ## Security / 安全
 
 - Keep OAuth tokens, provider API keys, cookies, databases, browser profiles, tunnel credentials and runtime logs outside version control.
