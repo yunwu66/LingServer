@@ -64,7 +64,7 @@ FastMCP.__init__ = hook
 with tempfile.TemporaryDirectory(prefix="contract-mod-") as td:
     root = Path(td)
     os.environ["LING_OAUTH_DB"] = str(root / "oauth.sqlite3")
-    os.environ["LING_ORIGIN"] = "https://t-eqf4pcxs.go.altare.global"
+    os.environ["LING_ORIGIN"] = "https://ling.example.org"
     os.environ["LING_OAUTH_APP_DIR"] = oauth_dir
     if mode == "lingserver":
         os.environ["LING_WORKSPACE_DB"] = str(root / "workspace.sqlite3")
@@ -181,7 +181,7 @@ def run_audit(stage_root: Path | None = None, *, live: bool = False) -> dict[str
         os.environ["LING_WORKSPACE_DB"] = str(root / "workspace.sqlite3")
         os.environ["LING_MANAGED_SERVICES_CONFIG"] = str(root / "empty-registry.json")
         os.environ["LING_GITHUB_BACKUP_REPO"] = str(root / "empty-repo")
-        os.environ["LING_ORIGIN"] = "https://t-eqf4pcxs.go.altare.global"
+        os.environ["LING_ORIGIN"] = "https://ling.example.org"
         os.environ["LING_REDIRECTS"] = "http://127.0.0.1:4173/oauth/callback"
         os.environ["LING_GEMINI_DCR"] = "1"
         os.environ["LING_OAUTH_ISSUERS_FILE"] = str(srv_dir / "oauth-issuers.json")

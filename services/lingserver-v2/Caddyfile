@@ -3,7 +3,7 @@
 	auto_https off
 }
 
-http://127.0.0.1:8765, http://t-eqf4pcxs.go.altare.global:8765 {
+http://127.0.0.1:8765, http://ling.example.org:8765 {
 	bind 127.0.0.1
 
 	request_body {
@@ -23,7 +23,7 @@ http://127.0.0.1:8765, http://t-eqf4pcxs.go.altare.global:8765 {
 	@hub path /hub/mcp /hub/healthz
 	handle @hub {
 		reverse_proxy 127.0.0.1:18778 {
-			header_up Host t-eqf4pcxs.go.altare.global
+			header_up Host ling.example.org
 			flush_interval -1
 		}
 	}
@@ -31,21 +31,21 @@ http://127.0.0.1:8765, http://t-eqf4pcxs.go.altare.global:8765 {
 	@mcp path /v2/mcp /v2/healthz
 	handle @mcp {
 		reverse_proxy 127.0.0.1:18770 {
-			header_up Host t-eqf4pcxs.go.altare.global
+			header_up Host ling.example.org
 		}
 	}
 
 	@bili path /bili/mcp /bili/healthz
 	handle @bili {
 		reverse_proxy 127.0.0.1:18776 {
-			header_up Host t-eqf4pcxs.go.altare.global
+			header_up Host ling.example.org
 		}
 	}
 
 	@desktop path /desktop/mcp /desktop/healthz /desktop/vnc /desktop/vnc/*
 	handle @desktop {
 		reverse_proxy 127.0.0.1:18777 {
-			header_up Host t-eqf4pcxs.go.altare.global
+			header_up Host ling.example.org
 		}
 	}
 

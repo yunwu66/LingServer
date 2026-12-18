@@ -5,7 +5,7 @@
     {
       "slug": "v2",
       "label": "LingServer (/v2/mcp)",
-      "public_origin": "https://t-eqf4pcxs.go.altare.global",
+      "public_origin": "https://ling.example.org",
       "resource_path": "/v2/mcp",
       "issuer_path": "/oauth/v2",
       "scopes": ["ling:admin"],
@@ -17,7 +17,7 @@
     {
       "slug": "bili",
       "label": "LingBili (/bili/mcp)",
-      "public_origin": "https://t-eqf4pcxs.go.altare.global",
+      "public_origin": "https://ling.example.org",
       "resource_path": "/bili/mcp",
       "issuer_path": "/oauth/bili",
       "scopes": ["ling:admin"],
@@ -29,7 +29,7 @@
     {
       "slug": "desktop",
       "label": "LingDesktop (/desktop/mcp)",
-      "public_origin": "https://t-eqf4pcxs.go.altare.global",
+      "public_origin": "https://ling.example.org",
       "resource_path": "/desktop/mcp",
       "issuer_path": "/oauth/desktop",
       "scopes": ["ling:admin"],
@@ -42,7 +42,7 @@
       "slug": "hub",
       "label": "LingHub (/hub/mcp)",
       "aggregator": true,
-      "public_origin": "https://t-eqf4pcxs.go.altare.global",
+      "public_origin": "https://ling.example.org",
       "resource_path": "/hub/mcp",
       "issuer_path": "/oauth/hub",
       "scopes": ["ling:admin"],

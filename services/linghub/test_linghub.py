@@ -20,7 +20,7 @@ def run_tests():
     with tempfile.TemporaryDirectory(prefix="linghub-smoke-") as tmp:
         root = Path(tmp)
         os.environ["LING_OAUTH_DB"] = str(root / "oauth.sqlite3")
-        os.environ["LING_ORIGIN"] = "https://t-eqf4pcxs.go.altare.global"
+        os.environ["LING_ORIGIN"] = "https://ling.example.org"
         os.environ["LING_REDIRECTS"] = "http://127.0.0.1:4173/oauth/callback"
         os.environ["LING_GEMINI_DCR"] = "1"
         oauth_dir = os.environ.get("LING_OAUTH_APP_DIR", "/opt/lingserver-v2/app")
@@ -45,7 +45,7 @@ def run_tests():
                     "description": "Trusted core module",
                     "upstream_url": "http://127.0.0.1:18770/v2/mcp",
                     "health_url": "http://127.0.0.1:18770/v2/healthz",
-                    "resource": "https://t-eqf4pcxs.go.altare.global/v2/mcp",
+                    "resource": "https://ling.example.org/v2/mcp",
                     "trusted": True,
                     "enabled": True,
                 },
@@ -56,7 +56,7 @@ def run_tests():
                     "description": "Unverified module",
                     "upstream_url": "http://127.0.0.1:18799/ext/mcp",
                     "health_url": "http://127.0.0.1:18799/ext/healthz",
-                    "resource": "https://t-eqf4pcxs.go.altare.global/ext/mcp",
+                    "resource": "https://ling.example.org/ext/mcp",
                     "enabled": True,
                 },
             ],

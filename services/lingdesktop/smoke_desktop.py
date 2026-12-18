@@ -40,7 +40,7 @@ def _mcp_call(
     method: str,
     params: dict | None = None,
     req_id: int = 1,
-    origin: str = "https://t-eqf4pcxs.go.altare.global",
+    origin: str = "https://ling.example.org",
 ):
     payload: dict = {"jsonrpc": "2.0", "id": req_id, "method": method}
     if params is not None:
@@ -74,7 +74,7 @@ def _tool_json(resp) -> tuple[dict, list[dict]]:
 
 
 def run_suite(*, live_browser: bool = True) -> dict:
-    origin = os.environ.get("LING_ORIGIN", "https://t-eqf4pcxs.go.altare.global").rstrip("/")
+    origin = os.environ.get("LING_ORIGIN", "https://ling.example.org").rstrip("/")
     oauth_app_dir = os.environ.get("LING_OAUTH_APP_DIR", "/opt/lingserver-v2/app")
     desktop_app_dir = str(Path(__file__).resolve().parent)
 

@@ -23,7 +23,7 @@ def run_all():
         root = Path(tmp)
         os.environ["LING_OAUTH_DB"] = str(root / "oauth.sqlite3")
         os.environ["LING_WORKSPACE_DB"] = str(root / "workspace.sqlite3")
-        os.environ["LING_ORIGIN"] = "https://t-eqf4pcxs.go.altare.global"
+        os.environ["LING_ORIGIN"] = "https://ling.example.org"
         os.environ["LING_REDIRECTS"] = "http://127.0.0.1:4173/oauth/callback"
         os.environ["LING_GEMINI_DCR"] = "1"
         os.environ["LING_OAUTH_ISSUERS_FILE"] = str(Path(__file__).resolve().with_name("oauth-issuers.json"))
