@@ -1,0 +1,19 @@
+; Candidate only. An operator must provide a trusted read-only runtime, state key and approved supervisor registration.
+[program:ling-inference]
+command=/opt/linginference/venv/bin/python -B /opt/linginference/app/ling_inference.py
+directory=/opt/linginference/app
+autostart=false
+autorestart=unexpected
+startretries=2
+startsecs=2
+stopasgroup=true
+killasgroup=true
+stopwaitsecs=8
+umask=077
+environment=PYTHONNOUSERSITE="1",OMP_NUM_THREADS="1",MALLOC_ARENA_MAX="2"
+stdout_logfile=/opt/linginference/log/out.log
+stdout_logfile_maxbytes=1MB
+stdout_logfile_backups=1
+stderr_logfile=/opt/linginference/log/error.log
+stderr_logfile_maxbytes=1MB
+stderr_logfile_backups=1

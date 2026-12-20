@@ -1,0 +1,17 @@
+{
+ "services":{"linginference":{
+ "display_name":"LingInference",
+ "description":"Local immutable Qwen vision worker with authenticated evidence-only API",
+ "supervisor_name":"ling-inference",
+ "source_dir":"/opt/linginference/app",
+ "releases_dir":"/opt/linginference/releases",
+ "python_bin":"/opt/linginference/venv/bin/python",
+ "process_match":["/opt/linginference/app/ling_inference.py"],
+ "max_file_bytes":524288, "max_files":32,
+ "health_url":"http://127.0.0.1:18787/healthz",
+ "health_expect":{"ok":true,"service":"linginference"},
+ "test_cmd":["/opt/linginference/venv/bin/python","-B","check_service.py"],
+ "test_timeout_sec":30, "restart_wait_sec":20, "health_timeout_sec":3,
+ "compile_check":true
+ }}
+}
